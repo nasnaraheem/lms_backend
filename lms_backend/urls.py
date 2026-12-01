@@ -27,6 +27,10 @@ from lesson_management.views import LessonCreateView
 from lesson_management.views import LessonRetrieveUpdateDestroyView
 from accounts.views import StudentSignUpView
 from accounts.views import StudentProfileRetrieveUpdateView
+from enrollment_management.views import EnrollmentList
+from enrollment_management.views import EnrollmentCreateView
+from review_management.views import ReviewListView
+from review_management.views import ReviewCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -54,4 +58,12 @@ urlpatterns = [
     #student
     path("student/signup/",StudentSignUpView.as_view()),
     path("student/profile/",StudentProfileRetrieveUpdateView.as_view()),
+
+    #enrollment
+    path("enrollments/",EnrollmentList.as_view()),
+    path("course/<int:pk>/enrollment/",EnrollmentCreateView.as_view()),
+
+    #review
+    path("review/",ReviewListView.as_view()),
+    path("course/<int:pk>/review/",ReviewCreateView.as_view()),
 ]
